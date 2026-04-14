@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens - SIMPLIFIED ──────────────────────── */
+:root {
+  --accent:          #2563eb;
+  --accent-hover:    #1d4ed8;
+  --accent-gradient: #2563eb;
+  --accent-bg:       #dbeafe;
+  --accent-ring:     #bfdbfe;
+  --accent-shadow:   rgba(37,99,235,0.1);
+  --accent-glow:     rgba(37,99,235,0.15);
+  --success:    #059669; --success-bg: #d1fae5;
+  --warning:    #d97706; --warning-bg: #fef3c7;
+  --danger:     #dc2626; --danger-bg:  #fee2e2;
+  --bg-primary:  #ffffff;
+  --bg-surface:  #ffffff;
+  --hover-bg:    #f3f4f6;
+  --border-color: #e5e7eb;
+  --text-primary:   #1f2937;
+  --text-secondary: #6b7280;
+  --text-muted:     #9ca3af;
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:  0 2px 4px rgba(0,0,0,0.08);
+  --shadow-lg:  0 4px 8px rgba(0,0,0,0.1);
+  --shadow-xl:  0 4px 8px rgba(0,0,0,0.1);
+  --shadow-accent: 0 2px 4px rgba(37,99,235,0.1);
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 12px;
+  --transition: all 0.15s ease;
+}
+
+/* ── Animations - MINIMAL ────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Utility Animation Classes ───────────────────────── */
+.anim-fade-up    { animation: fadeInUp  0.25s ease-out both; }
+.anim-fade-in    { animation: fadeIn    0.25s ease-out both; }
+.anim-scale-in   { animation: fadeInUp   0.25s ease-out both; }
+.anim-slide-left { animation: fadeInUp   0.25s ease-out both; }
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.10s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.20s; }
+.delay-5 { animation-delay: 0.25s; }
+
+/* ── Base ────────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f9fafb;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::selection { background: var(--accent); color: white; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ── Shared modal animation ──────────────────────────────– */
+.modal-overlay { animation: fadeIn 0.2s ease-out both; }
+.modal { animation: fadeInUp 0.25s ease-out both; }
