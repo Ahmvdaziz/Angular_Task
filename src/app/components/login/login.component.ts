@@ -12,7 +12,7 @@ import { AuthService } from '../../services/auth.service';
     <div class="login-page">
       <div class="login-box">
 
-        <h2>Welcome Back 👋</h2>
+        <h2>Welcome Back </h2>
         <p class="subtitle">Login to your account</p>
 
         <div class="alert error" *ngIf="error">
@@ -157,7 +157,7 @@ import { AuthService } from '../../services/auth.service';
     }
 
     .signup a {
-      color: #000;
+      color: #0c0c0c;
       font-weight: bold;
       text-decoration: none;
     }

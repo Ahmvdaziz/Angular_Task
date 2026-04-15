@@ -17,16 +17,12 @@ import { Department } from '../../models/department.model';
           <h1>Students</h1>
           <p>Manage all registered students</p>
         </div>
-        <button class="btn-add" (click)="openAdd()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Add Student
-        </button>
+        <button class="btn-add" (click)="openAdd()">Add Student</button>
       </div>
 
       <div class="table-card">
         <div class="table-toolbar">
           <div class="search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" [(ngModel)]="searchTerm" (input)="filterStudents()" placeholder="Search students..." />
           </div>
           <span class="record-count">{{ filtered.length }} students</span>
@@ -47,31 +43,21 @@ import { Department } from '../../models/department.model';
             <tbody>
               <tr *ngFor="let s of filtered">
                 <td>
-                  <div class="user-cell">
-                    <div class="mini-avatar">{{ getInitials(s.fullName) }}</div>
-                    <span class="name-text">{{ s.fullName }}</span>
-                  </div>
+                  <span class="name-text">{{ s.fullName }}</span>
                 </td>
                 <td class="email-cell">{{ s.email }}</td>
-                <td><span class="badge age">{{ s.age }}</span></td>
+                <td><span class="badge">{{ s.age }}</span></td>
                 <td>{{ s.address }}</td>
-                <td><span class="badge dept">{{ s.departmentName }}</span></td>
+                <td><span class="badge">{{ s.departmentName }}</span></td>
                 <td>
                   <div class="action-btns">
-                    <button class="btn-icon edit" (click)="openEdit(s)" title="Edit">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                    </button>
-                    <button class="btn-icon delete" (click)="deleteStudent(s.id)" title="Delete">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                    </button>
+                    <button class="btn-text edit" (click)="openEdit(s)">Edit</button>
+                    <button class="btn-text delete" (click)="deleteStudent(s.id)">Delete</button>
                   </div>
                 </td>
               </tr>
               <tr *ngIf="filtered.length === 0">
-                <td colspan="6" class="empty-state">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-                  <span>No students found</span>
-                </td>
+                <td colspan="6" class="empty-state">No students found</td>
               </tr>
             </tbody>
           </table>
@@ -84,9 +70,7 @@ import { Department } from '../../models/department.model';
       <div class="modal" (click)="$event.stopPropagation()">
         <div class="modal-header">
           <h3>{{ editingId ? 'Edit Student' : 'Add New Student' }}</h3>
-          <button class="btn-close" (click)="closeModal()">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+          <button class="btn-close" (click)="closeModal()">✕</button>
         </div>
 
         <div class="error-box" *ngIf="modalError">{{ modalError }}</div>
@@ -140,61 +124,49 @@ import { Department } from '../../models/department.model';
     </div>
   `,
   styles: [`
-    @keyframes fadeInUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes rowIn    { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:translateX(0)} }
-    .page { max-width: 1200px; margin: 0 auto; }
-    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; animation: fadeInUp 0.35s ease-out both; }
-    .page-header h1 { font-family: 'DM Sans', sans-serif; font-size: 28px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; margin-bottom: 4px; }
-    .page-header p { color: var(--text-secondary); font-size: 15px; }
-    .btn-add { display: flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: 12px; border: none; background: var(--accent-gradient); color: white; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.25s; font-family: inherit; box-shadow: 0 2px 10px var(--accent-shadow); }
-    .btn-add:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--accent-shadow); }
-    .btn-add:active { transform: translateY(0); }
-    .table-card { background: var(--bg-surface); border-radius: 16px; border: 1px solid var(--border-color); overflow: hidden; animation: fadeInUp 0.4s 0.08s ease-out both; box-shadow: var(--shadow-sm); }
-    .table-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border-color); }
-    .search-box { display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 42px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-primary); color: var(--text-secondary); min-width: 280px; }
-    .search-box:focus-within { border-color: var(--accent); }
-    .search-box input { flex: 1; border: none; outline: none; background: transparent; font-size: 14px; color: var(--text-primary); font-family: inherit; }
-    .record-count { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+    .page { max-width: 1200px; margin: 0 auto; padding-top: 20px; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .page-header h1 { font-size: 24px; font-weight: 700; color: #000; margin: 0 0 4px 0; }
+    .page-header p { color: #666; font-size: 14px; margin: 0; }
+    .btn-add { padding: 8px 16px; border-radius: 4px; border: none; background: #000; color: white; font-weight: 600; font-size: 14px; cursor: pointer; }
+    
+    .table-card { background: white; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .table-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e5e7eb; }
+    .search-box input { height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid #e5e7eb; min-width: 260px; font-size: 14px; }
+    .search-box input:focus { outline: none; border-color: #000; }
+    .record-count { font-size: 13px; color: #666; }
+    
     .table-wrapper { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; padding: 14px 24px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); background: var(--bg-primary); border-bottom: 1px solid var(--border-color); }
-    td { padding: 16px 24px; font-size: 14px; color: var(--text-primary); border-bottom: 1px solid var(--border-color); }
+    th { text-align: left; padding: 12px 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; color: #666; border-bottom: 1px solid #e5e7eb; background: #fafafa; }
+    td { padding: 12px 20px; font-size: 14px; color: #000; border-bottom: 1px solid #e5e7eb; }
     tr:last-child td { border-bottom: none; }
-    tbody tr { animation: rowIn 0.3s ease-out both; }
-    tbody tr:nth-child(1){animation-delay:0.05s} tbody tr:nth-child(2){animation-delay:0.09s}
-    tbody tr:nth-child(3){animation-delay:0.13s} tbody tr:nth-child(4){animation-delay:0.17s}
-    tbody tr:nth-child(5){animation-delay:0.21s} tbody tr:nth-child(6){animation-delay:0.25s}
-    tbody tr:nth-child(n+7){animation-delay:0.29s}
-    tr:hover td { background: var(--hover-bg); }
-    .user-cell { display: flex; align-items: center; gap: 12px; }
-    .mini-avatar { width: 34px; height: 34px; border-radius: 8px; background: var(--accent-gradient); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
     .name-text { font-weight: 600; }
-    .email-cell { color: var(--text-secondary); }
-    .badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-    .badge.age { background: #fef3c7; color: #92400e; }
-    .badge.dept { background: var(--accent-bg); color: var(--accent); }
-    .action-btns { display: flex; gap: 6px; }
-    .btn-icon { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
-    .btn-icon:hover { transform: scale(1.1); }
-    .btn-icon.edit:hover { background: #eff6ff; border-color: #93c5fd; color: #2563eb; }
-    .btn-icon.delete:hover { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
-    .empty-state { text-align: center; padding: 48px 24px !important; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .email-cell { color: #666; }
+    .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; border: 1px solid #e5e7eb; background: #f9fafb; color: #000; }
+    
+    .action-btns { display: flex; gap: 12px; }
+    .btn-text { background: none; border: none; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
+    .btn-text.edit { color: #000; }
+    .btn-text.delete { color: #dc2626; }
+    .btn-text:hover { text-decoration: underline; }
+    .empty-state { text-align: center; padding: 40px !important; color: #666; }
 
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-    .modal { background: var(--bg-surface); border-radius: 20px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.2); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px 0; }
-    .modal-header h3 { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-primary); }
-    .btn-close { background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 4px; border-radius: 8px; }
-    .btn-close:hover { background: var(--hover-bg); }
-    .error-box { margin: 16px 28px 0; padding: 12px 16px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; font-size: 13px; }
-    .modal-form { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+    .modal { background: white; border-radius: 8px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border: 1px solid #e5e7eb; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #e5e7eb; }
+    .modal-header h3 { font-size: 18px; font-weight: 700; color: #000; margin: 0; }
+    .btn-close { background: none; border: none; font-size: 16px; cursor: pointer; color: #666; }
+    
+    .error-box { margin: 16px 24px 0; padding: 12px; border-radius: 4px; background: #fee2e2; border: 1px solid #fecaca; color: #dc2626; font-size: 13px; }
+    .modal-form { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .modal-form .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
-    .modal-form input, .modal-form select { width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-primary); font-size: 14px; color: var(--text-primary); font-family: inherit; box-sizing: border-box; }
-    .modal-form input:focus, .modal-form select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #000; margin-bottom: 6px; }
+    .modal-form input, .modal-form select { width: 100%; height: 38px; padding: 0 10px; border-radius: 4px; border: 1px solid #d1d5db; background: white; font-size: 14px; box-sizing: border-box; }
+    .modal-form input:focus, .modal-form select:focus { outline: none; border-color: #000; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
-    .btn-cancel { padding: 10px 20px; border-radius: 10px; border: 1px solid var(--border-color); background: transparent; color: var(--text-primary); font-weight: 500; cursor: pointer; font-size: 14px; font-family: inherit; }
-    .btn-submit { padding: 10px 24px; border-radius: 10px; border: none; background: var(--accent-gradient); color: white; font-weight: 600; cursor: pointer; font-size: 14px; font-family: inherit; }
+    .btn-cancel { padding: 8px 16px; border-radius: 4px; border: 1px solid #d1d5db; background: white; color: #000; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn-submit { padding: 8px 16px; border-radius: 4px; border: none; background: #000; color: white; font-weight: 600; cursor: pointer; font-size: 14px; }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
   `]
 })
